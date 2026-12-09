@@ -26,7 +26,7 @@ jobs:
   # ---------- CD: only on push to main, after tests pass ----------
   build-and-distribute-android:
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: .github.event_name == 'push' && .github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,7 +55,7 @@ jobs:
           EOF
 
       - name: Build release APK
-        run: flutter build apk --release --build-number=${{ github.run_number }}
+        run: flutter build apk --release --build-number=${{ .github.run_number }}
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -71,4 +71,4 @@ jobs:
           serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           groups: testers
           file: build/app/outputs/flutter-apk/app-release.apk
-          releaseNotes: ${{ github.event.head_commit.message }}
+          releaseNotes: ${{ .github.event.head_commit.message }}
