@@ -15,7 +15,8 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My Tasks', style: TextStyle(fontWeight: FontWeight.w800)),
+        title: const Text('My Tasks',
+            style: TextStyle(fontWeight: FontWeight.w800)),
         actions: [
           IconButton(
             tooltip: 'Add task',
@@ -42,10 +43,16 @@ class HomeScreen extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('STAY PRODUCTIVE',
-                        style: TextStyle(color: Colors.white70, letterSpacing: 1.4, fontSize: 11)),
+                        style: TextStyle(
+                            color: Colors.white70,
+                            letterSpacing: 1.4,
+                            fontSize: 11)),
                     const SizedBox(height: 10),
                     Text('$completed of ${tasks.length} tasks completed',
-                        style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)),
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold)),
                     const SizedBox(height: 14),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(20),
@@ -60,11 +67,13 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 28),
-              const Text('Today', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+              const Text('Today',
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
               const SizedBox(height: 12),
               Expanded(
                 child: tasks.isEmpty
-                    ? const Center(child: Text('No tasks yet. Add your first task!'))
+                    ? const Center(
+                        child: Text('No tasks yet. Add your first task!'))
                     : ListView.separated(
                         itemCount: tasks.length,
                         separatorBuilder: (_, __) => const SizedBox(height: 10),
@@ -72,7 +81,9 @@ class HomeScreen extends ConsumerWidget {
                           final task = tasks[index];
                           return TaskTile(
                             task: task,
-                            onChanged: (_) => ref.read(taskControllerProvider.notifier).toggle(task.id),
+                            onChanged: (_) => ref
+                                .read(taskControllerProvider.notifier)
+                                .toggle(task.id),
                           );
                         },
                       ),

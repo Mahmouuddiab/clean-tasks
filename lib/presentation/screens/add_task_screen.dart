@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-
 import '../providers/task_providers.dart';
 
 class AddTaskScreen extends ConsumerStatefulWidget {
@@ -27,7 +26,9 @@ class _AddTaskScreenState extends ConsumerState<AddTaskScreen> {
 
     setState(() => _isSaving = true);
     try {
-      await ref.read(taskControllerProvider.notifier).add(_titleController.text);
+      await ref
+          .read(taskControllerProvider.notifier)
+          .add(_titleController.text);
       if (mounted) context.pop();
     } catch (error) {
       if (!mounted) return;
@@ -55,7 +56,8 @@ class _AddTaskScreenState extends ConsumerState<AddTaskScreen> {
                   color: const Color(0xFFE4F0EC),
                   borderRadius: BorderRadius.circular(22),
                 ),
-                child: const Icon(Icons.edit_note_rounded, size: 76, color: Color(0xFF246B5B)),
+                child: const Icon(Icons.edit_note_rounded,
+                    size: 76, color: Color(0xFF246B5B)),
               ),
               const SizedBox(height: 28),
               const Text('What needs to be done?',
@@ -73,8 +75,12 @@ class _AddTaskScreenState extends ConsumerState<AddTaskScreen> {
                   prefixIcon: Icon(Icons.task_alt_rounded),
                 ),
                 validator: (value) {
-                  if (value == null || value.trim().isEmpty) return 'Please enter a task title';
-                  if (value.trim().length < 3) return 'Title must be at least 3 characters';
+                  if (value == null || value.trim().isEmpty) {
+                    return 'Please enter a task title';
+                  }
+                  if (value.trim().length < 3) {
+                    return 'Title must be at least 3 characters';
+                  }
                   return null;
                 },
                 onFieldSubmitted: (_) => _saveTask(),
@@ -84,11 +90,16 @@ class _AddTaskScreenState extends ConsumerState<AddTaskScreen> {
                 onPressed: _isSaving ? null : _saveTask,
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(54),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14)),
                 ),
                 child: _isSaving
-                    ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Text('Save task', style: TextStyle(fontWeight: FontWeight.bold)),
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Text('Save task',
+                        style: TextStyle(fontWeight: FontWeight.bold)),
               ),
             ],
           ),

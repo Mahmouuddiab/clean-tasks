@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-
 Future<void> pumpApp(WidgetTester tester) async {
   tester.view.physicalSize = const Size(1200, 2000);
   tester.view.devicePixelRatio = 1;
@@ -22,7 +21,6 @@ Future<void> pumpApp(WidgetTester tester) async {
 
 void main() {
   group('Clean Tasks App Tests', () {
-
     testWidgets('Home screen displays initial tasks', (tester) async {
       await pumpApp(tester);
 
@@ -93,27 +91,15 @@ void main() {
     testWidgets('Toggle task completion', (tester) async {
       await pumpApp(tester);
 
-      final taskTitle = find.text('Build the home screen');
+      expect(find.text('Build the home screen'), findsOneWidget);
+      expect(find.text('1 of 3 tasks completed'), findsOneWidget);
 
-      expect(taskTitle, findsOneWidget);
-
-      final taskRow = find.ancestor(
-        of: taskTitle,
-        matching: find.byType(Row),
-      ).first;
-
-      final checkbox = find.descendant(
-        of: taskRow,
-        matching: find.byType(Checkbox),
+      await tester.tap(
+        find.byKey(const ValueKey('task_toggle_Build the home screen')),
       );
-
-      await tester.tap(checkbox);
       await tester.pumpAndSettle();
 
-      expect(
-        find.text('2 of 3 tasks completed'),
-        findsOneWidget,
-      );
+      expect(find.text('2 of 3 tasks completed'), findsOneWidget);
     });
   });
 }

@@ -7,7 +7,8 @@ abstract interface class TaskLocalDataSource {
 
 class InMemoryTaskLocalDataSource implements TaskLocalDataSource {
   final List<Task> _tasks = [
-    const Task(id: '1', title: 'Review project requirements', isCompleted: true),
+    const Task(
+        id: '1', title: 'Review project requirements', isCompleted: true),
     const Task(id: '2', title: 'Build the home screen', isCompleted: false),
     const Task(id: '3', title: 'Connect the repository', isCompleted: false),
   ];

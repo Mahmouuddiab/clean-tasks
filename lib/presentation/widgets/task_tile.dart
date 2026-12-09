@@ -22,14 +22,11 @@ class TaskTile extends StatelessWidget {
       duration: const Duration(milliseconds: 250),
       curve: Curves.easeInOut,
       decoration: BoxDecoration(
-        color: isCompleted
-            ? const Color(0xFFF8FAF9)
-            : Colors.white,
+        color: isCompleted ? const Color(0xFFF8FAF9) : Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: isCompleted
-              ? const Color(0xFFE5ECE9)
-              : const Color(0xFFEDF0EE),
+          color:
+              isCompleted ? const Color(0xFFE5ECE9) : const Color(0xFFEDF0EE),
           width: 1,
         ),
         boxShadow: [
@@ -54,12 +51,11 @@ class TaskTile extends StatelessWidget {
             child: Row(
               children: [
                 _CompletionButton(
+                  key: ValueKey('task_toggle_${task.title}'),
                   isCompleted: isCompleted,
                   onTap: () => onChanged(!isCompleted),
                 ),
-
                 const SizedBox(width: 14),
-
                 Expanded(
                   child: AnimatedDefaultTextStyle(
                     duration: const Duration(milliseconds: 250),
@@ -67,9 +63,7 @@ class TaskTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: isCompleted
-                          ? const Color(0xFF9AA49F)
-                          : _textColor,
+                      color: isCompleted ? const Color(0xFF9AA49F) : _textColor,
                       decoration: isCompleted
                           ? TextDecoration.lineThrough
                           : TextDecoration.none,
@@ -82,9 +76,7 @@ class TaskTile extends StatelessWidget {
                     ),
                   ),
                 ),
-
                 const SizedBox(width: 10),
-
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 250),
                   transitionBuilder: (child, animation) {
@@ -98,9 +90,8 @@ class TaskTile extends StatelessWidget {
                         ? Icons.check_circle_rounded
                         : Icons.arrow_forward_ios_rounded,
                     key: ValueKey(isCompleted),
-                    color: isCompleted
-                        ? _primaryColor
-                        : const Color(0xFFB7C0BB),
+                    color:
+                        isCompleted ? _primaryColor : const Color(0xFFB7C0BB),
                     size: isCompleted ? 19 : 14,
                   ),
                 ),
@@ -117,6 +108,7 @@ class _CompletionButton extends StatelessWidget {
   const _CompletionButton({
     required this.isCompleted,
     required this.onTap,
+    super.key,
   });
 
   final bool isCompleted;
@@ -135,22 +127,18 @@ class _CompletionButton extends StatelessWidget {
         height: 25,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: isCompleted
-              ? _primaryColor
-              : Colors.transparent,
+          color: isCompleted ? _primaryColor : Colors.transparent,
           border: Border.all(
-            color: isCompleted
-                ? _primaryColor
-                : const Color(0xFFCBD4CF),
+            color: isCompleted ? _primaryColor : const Color(0xFFCBD4CF),
             width: 1.7,
           ),
         ),
         child: isCompleted
             ? const Icon(
-          Icons.check_rounded,
-          color: Colors.white,
-          size: 17,
-        )
+                Icons.check_rounded,
+                color: Colors.white,
+                size: 17,
+              )
             : null,
       ),
     );
